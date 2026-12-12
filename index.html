@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f9fc">
+  <meta name="description" content="BSA AI - Your Smart Digital Assistant">
+  <title>BSA AI - Your Smart Assistant</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+
+  <div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+      <div class="brand">
+        <div class="brand-mark">B</div>
+        <div>
+          <strong>BSA AI</strong>
+          <span>YOUR SMART ASSISTANT</span>
+        </div>
+      </div>
+
+      <button class="new-chat" id="newChatBtn">
+        <span>＋</span> Chat baru
+      </button>
+
+      <div class="side-label">MENU</div>
+
+      <button class="side-link active" data-mode="chat">
+        <span>✧</span> AI Chat
+      </button>
+
+      <button class="side-link" data-mode="search">
+        <span>⌕</span> AI Search
+      </button>
+
+      <button class="side-link" data-mode="image">
+        <span>▧</span> AI Image
+      </button>
+
+      <button class="side-link" data-mode="code">
+        <span>⌘</span> AI Coding
+      </button>
+
+      <div class="side-label history-label">RIWAYAT</div>
+
+      <div class="history-list" id="historyList">
+        <p class="empty-history">
+          Percakapan baru akan muncul di sini.
+        </p>
+      </div>
+
+      <div class="sidebar-bottom">
+
+        <div class="plan-card">
+          <div class="plan-icon">✦</div>
+          <div>
+            <strong>BSA Free</strong>
+            <small>Mode preview</small>
+          </div>
+          <span class="plan-dot"></span>
+        </div>
+
+        <div class="profile-row">
+          <div class="avatar">G</div>
+          <div>
+            <strong>Guest User</strong>
+            <small>Tanpa login</small>
+          </div>
+          <span class="more">•••</span>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main id="main" class="main-panel">
+
+      <header class="topbar">
+
+        <button
+          class="mobile-menu"
+          id="mobileMenu"
+          aria-label="Buka menu"
+          aria-expanded="false">
+          ☰
+        </button>
+
+        <div class="mobile-brand">
+          <span class="brand-mark small">B</span>
+          <strong>BSA AI</strong>
+        </div>
+
+        <div class="topbar-right">
+          <span class="status-pill">
+            <i></i> Preview
+          </span>
+
+          <button class="upgrade-btn" id="upgradeBtn">
+            ✦ Upgrade
+          </button>
+        </div>
+
+      </header>
+
+      <section class="workspace">
+
+        <!-- WELCOME -->
+        <div class="welcome" id="welcome">
+
+          <div class="eyebrow">
+            <span class="spark">✦</span>
+            ASISTEN DIGITAL GENERASI BARU
+          </div>
+
+          <h1>
+            Apa yang ingin<br>
+            <span>kamu ketahui?</span>
+          </h1>
+
+          <p>
+            Bertanya, mencari ide, belajar, dan membuat sesuatu
+            — mulai dari satu tempat.
+          </p>
+
+          <div class="suggestion-grid">
+
+            <button class="suggestion"
+              data-prompt="Jelaskan kecerdasan buatan dengan bahasa sederhana.">
+              <span class="suggestion-icon purple">✧</span>
+              <span>
+                <b>Belajar sesuatu</b>
+                <small>Jelaskan topik yang sulit</small>
+              </span>
+              <span class="arrow">↗</span>
+            </button>
+
+            <button class="suggestion"
+              data-prompt="Bantu saya mencari ide proyek website yang menarik.">
+              <span class="suggestion-icon blue">⌕</span>
+              <span>
+                <b>Cari inspirasi</b>
+                <small>Temukan ide dan informasi</small>
+              </span>
+              <span class="arrow">↗</span>
+            </button>
+
+            <button class="suggestion"
+              data-prompt="Buatkan konsep gambar fantasi naga emas di langit galaksi.">
+              <span class="suggestion-icon pink">▧</span>
+              <span>
+                <b>Buat ide gambar</b>
+                <small>Ubah imajinasi jadi prompt</small>
+              </span>
+              <span class="arrow">↗</span>
+            </button>
+
+            <button class="suggestion"
+              data-prompt="Buat contoh halaman website sederhana dengan HTML dan CSS.">
+              <span class="suggestion-icon green">⌘</span>
+              <span>
+                <b>Bantu coding</b>
+                <small>Tulis dan pahami kode</small>
+              </span>
+              <span class="arrow">↗</span>
+            </button>
+
+          </div>
+        </div>
+
+        <!-- CHAT -->
+        <div
+          class="conversation hidden"
+          id="conversation"
+          aria-live="polite">
+        </div>
+
+        <!-- INPUT -->
+        <div class="composer-wrap">
+
+          <div class="mode-strip" id="modeStrip">
+
+            <button class="mode-chip selected" data-mode="chat">
+              ✧ <span>Chat</span>
+            </button>
+
+            <button class="mode-chip" data-mode="search">
+              ⌕ <span>Search</span>
+            </button>
+
+            <button class="mode-chip" data-mode="image">
+              ▧ <span>Image</span>
+            </button>
+
+            <button class="mode-chip" data-mode="code">
+              ⌘ <span>Coding</span>
+            </button>
+
+          </div>
+
+          <form class="composer" id="chatForm">
+
+            <textarea
+              id="promptInput"
+              rows="1"
+              placeholder="Tanyakan apa saja kepada BSA AI..."
+              aria-label="Tulis pertanyaan">
+            </textarea>
+
+            <div class="composer-footer">
+
+              <div class="composer-hint">
+                <span class="plus">＋</span>
+                <span id="modeHint">
+                  BSA AI dapat membuat kesalahan.
+                  Periksa informasi penting.
+                </span>
+              </div>
+
+              <button
+                class="send-btn"
+                id="sendBtn"
+                type="submit"
+                aria-label="Kirim">
+                ↑
+              </button>
+
+            </div>
+          </form>
+
+          <p class="disclaimer">
+            BSA AI Preview · Jawaban saat ini adalah demo lokal.
+          </p>
+
+        </div>
+
+      </section>
+
+      <footer class="footer">
+        <span>© 2026 BSA AI</span>
+        <span>Dirancang untuk membantu ide menjadi nyata.</span>
+        <button id="aboutBtn">Tentang</button>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal-backdrop hidden" id="modal">
+
+    <div class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle">
+
+      <button
+        class="modal-close"
+        id="modalClose"
+        aria-label="Tutup">
+        ×
+      </button>
+
+      <div class="modal-symbol">✦</div>
+
+      <h2 id="modalTitle">BSA AI Preview</h2>
+
+      <p id="modalText">
+        Selamat datang di BSA AI.
+      </p>
+
+      <button class="modal-ok" id="modalOk">
+        Mengerti
+      </button>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
